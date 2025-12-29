@@ -1,0 +1,66 @@
+﻿@model RegionComunaViewModel
+
+@{
+    ViewData["Title"] = "Mantenedor de Comunas";
+}
+
+<div class="container">
+
+    <h1>Regiones y Comunas</h1>
+
+<form method="post">
+    <div class="row col-md-5">
+
+    
+    <label>Región</label>
+    @Html.DropDownListFor(
+        m => m.idRegion,
+        new SelectList(Model.Regiones, "idRegion", "Region", Model.idRegion),
+        "-- Seleccione una región --",
+        new {   @class = "form-control",
+                onchange = "this.form.submit()"
+        }
+    ) 
+    </div>
+    </hr>
+
+    <h3>Comunas</h3>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id Comuna</th>
+                <th>Comuna</th>
+                <th>Poblacion</th>
+                <th>Densidad</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+
+        @if (Model.Comunas == null)
+        {
+            <tr>
+                <td colspan="4">No hay comunas disponibles para la región seleccionada.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var c in Model.Comunas)
+            {
+                <tr>
+                    <td>@c.idComuna</td>
+                    <td>@c.Comuna</td>
+                    <td class="text-left">@c.Poblacion</td>
+                    <td class="text-left">@c.Densidad</td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { idr =c.idRegion, idc=c.idComuna })
+                    </td>
+                </tr>
+            }
+
+
+        }
+        </tbody>
+    </table>
+</form>

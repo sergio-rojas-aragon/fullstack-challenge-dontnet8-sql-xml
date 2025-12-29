@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Nombre de tu servicio de base de datos
+  sqlserver:
+    # Imagen oficial de SQL Server 2019 para Linux
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    
+    # Nombre que le darás al contenedor (opcional)
+    container_name: sqlserver2019_dev
+    
+    # Reinicia el contenedor si se detiene (a menos que se detenga manualmente)
+    restart: unless-stopped
+    
+    # Variables de entorno requeridas
+    environment:
+      # Aceptación obligatoria del Contrato de Licencia
+      ACCEPT_EULA: 'Y'
+      
+      # Contraseña de usuario SA (DEBE ser fuerte: 8 caracteres, mayúsculas, minúsculas, dígitos, símbolos)
+      SA_PASSWORD: 'TuContrasenaSegura123!'
+      
+      # Opcional: Especifica la edición (Developer, Express, Standard, Enterprise)
+      # Usamos Developer para entornos de desarrollo y pruebas.
+      MSSQL_PID: 'Developer'
+      
+    # Mapeo de puertos (Host:Contenedor)
+    # El puerto 1433 del host se conecta al puerto 1433 del contenedor
+    ports:
+      - "1433:1433"
+      
+    # Persistencia de datos
+    # Mapea el volumen "sqlserver_data" al directorio interno de SQL Server
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+# Definición del volumen para hacer persistentes los datos
+volumes:
+  sqlserver_data:
+    # Se crea como un volumen gestionado por Docker

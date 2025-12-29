@@ -1,0 +1,36 @@
+﻿@model RC.Web.Models.ComunaViewModel
+
+<h2>Editar Comuna</h2>
+
+<form method="post">
+
+    @* ID de la comuna (no editable) *@
+    @Html.HiddenFor(m => m.Comuna.idComuna)
+
+    @* ID de la región (normalmente tampoco se edita) *@
+    @Html.HiddenFor(m => m.Comuna.idRegion)
+
+    <div class="form-group mb-3">
+        <label class="form-label">Nombre de la Comuna</label>
+        @Html.TextBoxFor(m => m.Comuna.Comuna, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Superficie (km²)</label>
+        @Html.TextBoxFor(m => m.Comuna.Superficie, new { @class = "form-control", type = "number", step = "0.01" })
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Población</label>
+        @Html.TextBoxFor(m => m.Comuna.Poblacion, new { @class = "form-control", type = "number", step = "1" })
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Densidad</label>
+        @Html.TextBoxFor(m => m.Comuna.Densidad, new { @class = "form-control", type = "number", step = "0.01" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancelar</a>
+
+</form>
