@@ -1,4 +1,3 @@
-USE [Valuetech]
 GO
 
 SET NOCOUNT ON;

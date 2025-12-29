@@ -1,13 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.1.11312.151 d18.0
+VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RC.Data", "src\RC.Data\RC.Data.csproj", "{A300054A-9A54-4C59-AB2D-7C090A17D0F1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoData.Data", "src\RC.Data\GeoData.Data.csproj", "{A300054A-9A54-4C59-AB2D-7C090A17D0F1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RC.Api", "src\RC.Api\RC.Api.csproj", "{765057D9-59A1-47DB-A65E-1979FE5004BA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoData.Api", "src\RC.Api\GeoData.Api.csproj", "{765057D9-59A1-47DB-A65E-1979FE5004BA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RC.Web", "src\RC.Web\RC.Web.csproj", "{E4F2BD45-5FE0-4ED4-A228-7CAF311FF1C3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoData.Web", "src\RC.Web\GeoData.Web.csproj", "{E4F2BD45-5FE0-4ED4-A228-7CAF311FF1C3}"
 	ProjectSection(ProjectDependencies) = postProject
 		{765057D9-59A1-47DB-A65E-1979FE5004BA} = {765057D9-59A1-47DB-A65E-1979FE5004BA}
 	EndProjectSection
